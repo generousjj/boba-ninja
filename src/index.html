@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Boba Ninja: Chunyang Slice | Stanford Campus Game</title>
+  <meta name="description" content="Slice your way to free boba! A Fruit Ninja style game from Chunyang Boba on Stanford's campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Three.js Canvas Container -->
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <!-- Slice Trail Canvas (overlaid) -->
+    <canvas id="trail-canvas"></canvas>
+  </div>
+  
+  <!-- UI Overlay -->
+  <div id="ui-overlay">
+    <!-- HUD (during gameplay) -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="score-display">
+          <span class="label">SCORE</span>
+          <span id="score-value">0</span>
+        </div>
+        <div class="combo-display" id="combo-display">
+          <span id="combo-value">x1</span>
+        </div>
+      </div>
+      
+      <div class="hud-center">
+        <div class="cup-meter">
+          <div class="cup-meter-fill" id="cup-meter-fill"></div>
+          <div class="cup-meter-icon">🧋</div>
+        </div>
+      </div>
+      
+      <div class="hud-right">
+        <div class="lives-display">
+          <span id="life-1" class="life-orb active">●</span>
+          <span id="life-2" class="life-orb active">●</span>
+          <span id="life-3" class="life-orb active">●</span>
+        </div>
+        <button id="pause-btn" class="icon-btn">⏸</button>
+        <button id="mute-btn" class="icon-btn">🔊</button>
+      </div>
+    </div>
+    
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen">
+      <div class="title-content">
+        <div class="logo-container">
+          <div class="boba-icon">🧋</div>
+          <h1 class="game-title">BOBA NINJA</h1>
+          <h2 class="game-subtitle">Chunyang Slice</h2>
+        </div>
+        
+        <div class="title-tagline">
+          <p>Slice toppings. Fill your cup. Win a FREE boba! 🥷</p>
+        </div>
+        
+        <div class="start-buttons">
+          <button id="start-btn" class="primary-btn">
+            <span class="btn-icon">▶</span>
+            <span>START GAME</span>
+          </button>
+          <button id="how-to-btn" class="secondary-btn">How to Play</button>
+        </div>
+        
+        <div class="title-footer">
+          <p>Chunyang Boba on Stanford Campus</p>
+        </div>
+      </div>
+      
+      <!-- Floating decorations -->
+      <div class="floating-deco deco-1">●</div>
+      <div class="floating-deco deco-2">●</div>
+      <div class="floating-deco deco-3">●</div>
+      <div class="floating-deco deco-4">◆</div>
+      <div class="floating-deco deco-5">◆</div>
+    </div>
+    
+    <!-- How to Play Screen -->
+    <div id="how-to-screen" class="screen hidden">
+      <div class="modal-box">
+        <h2>How to Play</h2>
+        <div class="instructions">
+          <div class="instruction-item">
+            <span class="instruction-icon">👆</span>
+            <p><strong>Swipe</strong> to slice boba toppings</p>
+          </div>
+          <div class="instruction-item">
+            <span class="instruction-icon">⚡</span>
+            <p><strong>Combo</strong> by slicing quickly</p>
+          </div>
+          <div class="instruction-item">
+            <span class="instruction-icon">🧋</span>
+            <p>Fill the <strong>cup meter</strong> to win</p>
+          </div>
+          <div class="instruction-item">
+            <span class="instruction-icon">💥</span>
+            <p><strong>Avoid</strong> blenders and sour vials!</p>
+          </div>
+          <div class="instruction-item">
+            <span class="instruction-icon">❌</span>
+            <p>Miss toppings = <strong>lose lives</strong></p>
+          </div>
+        </div>
+        <div class="controls-info">
+          <p><kbd>P</kbd> Pause &nbsp; <kbd>R</kbd> Restart</p>
+        </div>
+        <button id="how-to-back-btn" class="primary-btn">Got it!</button>
+      </div>
+    </div>
+    
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="screen hidden">
+      <div class="modal-box">
+        <h2>⏸ PAUSED</h2>
+        <div class="pause-buttons">
+          <button id="resume-btn" class="primary-btn">Resume</button>
+          <button id="restart-btn" class="secondary-btn">Restart</button>
+          <button id="quit-btn" class="secondary-btn">Quit to Title</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="modal-box gameover-box">
+        <h2>💔 GAME OVER</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="final-score">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Best Combo</span>
+            <span class="stat-value" id="final-combo">x1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Accuracy</span>
+            <span class="stat-value" id="final-accuracy">0%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Time</span>
+            <span class="stat-value" id="final-time">0:00</span>
+          </div>
+        </div>
+        <div class="gameover-buttons">
+          <button id="retry-btn" class="primary-btn">Try Again</button>
+          <button id="gameover-quit-btn" class="secondary-btn">Quit</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Win Screen -->
+    <div id="win-screen" class="screen hidden">
+      <div class="modal-box win-box">
+        <div class="win-header">
+          <div class="trophy-icon">🏆</div>
+          <h2>YOU WIN!</h2>
+          <p class="win-subtitle">You filled the cup! 🧋</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="win-score">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Best Combo</span>
+            <span class="stat-value" id="win-combo">x1</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Accuracy</span>
+            <span class="stat-value" id="win-accuracy">0%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Time</span>
+            <span class="stat-value" id="win-time">0:00</span>
+          </div>
+        </div>
+        
+        <div class="prize-section">
+          <h3>🎁 Your Prize Token</h3>
+          <p class="token-instruction">Show this to staff for your FREE boba!</p>
+          <div class="token-display" id="token-display">
+            <span class="token-loading">Generating token...</span>
+          </div>
+          <div class="token-timer" id="token-timer">
+            Expires in: <span id="token-countdown">30:00</span>
+          </div>
+        </div>
+        
+        <div class="win-buttons">
+          <button id="play-again-btn" class="primary-btn">Play Again</button>
+          <button id="win-quit-btn" class="secondary-btn">Done</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Effect Flashes -->
+    <div id="screen-flash" class="screen-flash"></div>
+    <div id="blur-overlay" class="blur-overlay"></div>
+  </div>
+  
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

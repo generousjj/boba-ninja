@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Redemption | Boba Ninja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="redeem-page">
+    <div class="redeem-container">
+        <header class="redeem-header">
+            <div class="header-logo">🧋</div>
+            <h1>Boba Ninja Staff Portal</h1>
+            <p>Verify and redeem prize tokens</p>
+        </header>
+
+        <main class="redeem-main">
+            <section class="token-input-section">
+                <label for="token-input">Enter Prize Token:</label>
+                <textarea id="token-input" placeholder="Paste the customer's token here..." rows="3"></textarea>
+                <div class="button-group">
+                    <button id="verify-btn" class="action-btn verify">
+                        <span>🔍</span> Verify
+                    </button>
+                    <button id="redeem-btn" class="action-btn redeem">
+                        <span>✅</span> Redeem
+                    </button>
+                </div>
+            </section>
+
+            <section class="result-section" id="result-section">
+                <!-- Results will be displayed here -->
+            </section>
+
+            <section class="stats-section">
+                <h2>📊 Today's Stats</h2>
+                <div class="stats-cards" id="stats-cards">
+                    <div class="stats-card">
+                        <span class="stats-number" id="total-redeemed">-</span>
+                        <span class="stats-label">Total Redeemed</span>
+                    </div>
+                    <div class="stats-card">
+                        <span class="stats-number" id="today-redeemed">-</span>
+                        <span class="stats-label">Today</span>
+                    </div>
+                </div>
+
+                <h3>Recent Redemptions</h3>
+                <div class="recent-list" id="recent-list">
+                    <p class="empty-state">No redemptions yet</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="redeem-footer">
+            <a href="/">← Back to Game</a>
+            <span>Chunyang Boba on Campus</span>
+        </footer>
+    </div>
+
+    <script type="module" src="./redeem.js"></script>
+</body>
+
+</html>
